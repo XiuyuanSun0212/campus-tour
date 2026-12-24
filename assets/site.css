@@ -14,3 +14,5 @@
 .recheck{padding-bottom:8px;border-bottom:1px solid var(--line)}.recheck h3{margin:0 0 5px;color:var(--mint);font-size:12px}.recheck>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}.recheck button{border:1px solid #cadbb24a;border-radius:5px;padding:5px 4px;min-height:30px;font-size:11px;text-align:left;line-height:1.35}.recheck button[aria-pressed=true]{border-color:#b58c5d;background:#3e3e2e;color:#ffdc9f}@media(pointer:coarse){.recheck button{min-height:39px}}
 
 .recheck .prior-check-label{margin-top:8px;color:var(--quiet)}
+
+@media (max-width:790px){.room-list{grid-template-columns:1fr 1fr}}

@@ -2,12 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="campus-release" content="v7">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="池州十一中校园三维外观与初中四班参考场景。支持电脑和手机浏览，非官方校方站点。">
 <meta name="theme-color" content="#141c19">
 <title>池州十一中 · 三维校园导览</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d4339'/%3E%3Cpath d='M12 29 32 16l20 13v4H12zm4 7h5v13h-5zm11 0h10v13H27zm16 0h5v13h-5z' fill='%23ecc28b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./assets/site.css?v=6">
+<link rel="stylesheet" href="./assets/site.css?v=7">
 </head>
 <body>
 <main id="portal" class="shell">
@@ -23,8 +24,8 @@
   <div class="workspace">
     <section class="stage" id="stage" aria-label="三维预览区">
       <div id="surface" class="surface" hidden></div>
-      <img id="poster" class="poster" hidden alt="校园全景静态渲染" src="./assets/overview.webp" decoding="async">
-      <img id="render" class="render" alt="Blender 校园全景渲染" src="./assets/overview.webp" decoding="async">
+      <img id="poster" class="poster" hidden alt="校园全景静态渲染" src="./assets/overview.webp?v=7" decoding="async">
+      <img id="render" class="render" alt="Blender 校园全景渲染" src="./assets/overview.webp?v=7" decoding="async">
       <div id="pins" class="pins"></div>
       <div class="tools" id="tools" role="group" aria-label="校园视图控制">
         <button id="home" type="button" title="回到校园全景" disabled>全景</button>
@@ -45,7 +46,7 @@
     </section>
     <aside class="sidebar" id="campus-panel" aria-label="校园验收地标">
       <div class="side-head"><div><p class="eyebrow">01 / 校园外景</p><h2>校园地标</h2></div><span class="counter">07</span></div>
-      <section class="recheck" aria-label="全景对照"><h3>全景对照 · 本轮校核</h3><div><button type="button" aria-pressed="false" data-check="sports-detail">图 1 · 低旗台</button><button type="button" aria-pressed="false" data-check="gate-edge">图 2 · 大门侧弯道</button><button type="button" aria-pressed="false" data-check="gate-wall">图 2 · 白墙与球台</button></div><h3 class="prior-check-label">此前校核</h3><div><button type="button" aria-pressed="false" data-check="walkway">01 步行通道</button><button type="button" aria-pressed="false" data-check="heritage-steps">02 红瓦楼石阶</button><button type="button" aria-pressed="false" data-check="tower-gap">03 北楼间距</button><button type="button" aria-pressed="false" data-check="north-entry">04 北楼入口与日晷</button></div></section>
+      <section class="recheck" aria-label="全景对照"><h3>全景对照 · 本轮校核</h3><div><button type="button" aria-pressed="false" data-check="sports-detail">图 1 · 低旗台</button><button type="button" aria-pressed="false" data-check="gate-edge">图 2 · 大门侧弯道</button><button type="button" aria-pressed="false" data-check="gate-wall">图 2 · 白墙与球台</button></div><h3 class="prior-check-label">此前校核</h3><div><button type="button" aria-pressed="false" data-check="walkway">01 步行通道</button><button type="button" aria-pressed="false" data-check="heritage-steps">02 红瓦楼石阶</button><button type="button" aria-pressed="false" data-check="tower-gap">03 北楼间距</button><button type="button" aria-pressed="false" data-check="north-entry">04 北楼日晷与旗杆</button></div></section>
       <ol id="places" class="places"></ol>
       <div class="detail" aria-live="polite">
         <h3 id="detail-title">校园全景</h3><p id="detail-text">点选一处地标，查看校园建筑与场地细节。</p>
@@ -57,13 +58,14 @@
     <aside class="sidebar room-panel" id="room-panel" aria-label="教室信息" hidden>
       <button type="button" id="back-campus" class="back-link">‹ 返回 01 最北长楼</button>
       <div class="side-head"><div><p class="eyebrow">北楼 / 室内独立视图</p><h2>初中 4 班</h2></div><span class="badge">参考建模</span></div>
-      <p class="room-summary">从后排看讲台，也可以切到讲台或靠窗位置，拖动环顾教室。</p>
+      <p class="room-summary">按参考图更新了木色单人课桌椅和银灰可调钢架。可选桌椅近景，或拖动环顾教室。</p>
       <div class="room-list" role="group" aria-label="选择教室视角">
         <button data-room-view="front" type="button" aria-pressed="true"><strong>01　后排望向讲台</strong><span>黑板、教学屏、座位布局</span></button>
         <button data-room-view="back" type="button" aria-pressed="false"><strong>02　讲台望回座位</strong><span>桌椅、后墙学习园地</span></button>
         <button data-room-view="window" type="button" aria-pressed="false"><strong>03　靠窗座位</strong><span>窗框、窗帘和窗侧自然光</span></button>
+        <button data-room-view="desk" type="button" aria-pressed="false"><strong>04　单人桌椅近景</strong><span>木色台面和座背、可调钢架和黑色脚套</span></button>
       </div>
-      <div class="notice"><p><strong>教室是参考重建，不是 4 班实拍。</strong>公开照片未确认具体班级、年级或楼层。北楼入口为导览定位；尺寸、课桌数量及室内布置均为推定。</p></div>
+      <div class="notice"><p><strong>教室是参考重建，不是 4 班实拍。</strong>公开照片未确认具体班级、年级或楼层。北楼入口为导览定位；桌椅样式按用户参考图更新；尺寸、数量和排列仍是估计。</p></div>
       <p class="caption">模型不包含学生、教师的影像，也未把新闻照片做成贴图。</p>
     </aside>
   </div>
@@ -71,7 +73,7 @@
     <p>校园外景参考用户圈定的卫星图、<a href="https://mp.weixin.qq.com/s?__biz=MjM5MTg1Njg4Mw==&amp;mid=2651239370&amp;idx=1&amp;sn=958c0e6163df4588b5c65878092a351a">池州人网校园图文</a>和 <a href="https://www.720yun.com/t/d512dxi6c1r?scene_id=1231007">720 云校园全景</a>。北院步阶、楼间距和入口依据用户反馈及公开影像修订；入口形制与日晷外观仍待近照。运动场旗台与大门侧南弯道按用户提供的两张本校全景截图修订；照片只用于对照，不随网站分发。教室参考<a href="https://cz.ahwang.cn/czedu/20230626/2532336.html">安徽网《池州十一中：追寻红色记忆 传承百年荣光》</a>的课堂照片，不再分发原图。校门外观参考 William Ng 的<a href="https://commons.wikimedia.org/wiki/File:池州十一中校门.jpg">《池州十一中校门》</a>（CC BY-SA 4.0）。校园重建与静态渲染沿用 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>，Three.js 使用 MIT 许可证。</p></details></footer>
 </main>
 <noscript><p class="noscript">请启用 JavaScript 查看三维模型。</p></noscript>
-<script type="application/json" id="render-data">{"overview":"./assets/overview.webp","plan":"./assets/plan.webp","north":"./assets/north.webp","fountain":"./assets/fountain.webp","teaching":"./assets/teaching.webp","sports":"./assets/sports.webp","sports-detail":"./assets/sports-detail.webp","front":"./assets/room-front.webp","back":"./assets/room-back.webp","window":"./assets/room-window.webp","walkway":"./assets/walkway.webp","heritage-steps":"./assets/heritage-steps.webp","tower-gap":"./assets/tower-gap.webp","north-entry":"./assets/north-entry.webp","gate-edge":"./assets/gate-edge.webp","gate-wall":"./assets/gate-wall.webp"}</script>
-<script defer src="./assets/viewer.js?v=6"></script>
+<script type="application/json" id="render-data">{"overview":"./assets/overview.webp?v=7","plan":"./assets/plan.webp?v=7","north":"./assets/north.webp?v=7","fountain":"./assets/fountain.webp","teaching":"./assets/teaching.webp","sports":"./assets/sports.webp","sports-detail":"./assets/sports-detail.webp","front":"./assets/room-front.webp?v=7","back":"./assets/room-back.webp?v=7","window":"./assets/room-window.webp?v=7","walkway":"./assets/walkway.webp","heritage-steps":"./assets/heritage-steps.webp","tower-gap":"./assets/tower-gap.webp","north-entry":"./assets/north-entry.webp?v=7","gate-edge":"./assets/gate-edge.webp","gate-wall":"./assets/gate-wall.webp","desk":"./assets/room-desk.webp?v=7"}</script>
+<script defer src="./assets/viewer.js?v=7"></script>
 </body>
 </html>
